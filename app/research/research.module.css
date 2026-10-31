@@ -69,6 +69,11 @@
   font-weight: 650;
 }
 .themeLinks a { text-decoration-color: #92b6a5; text-underline-offset: 5px; }
+.explorer { margin-bottom: 40px; padding: 28px 32px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; background: #edf4ef; }
+.explorer h2 { margin: 0 0 16px; font-size: clamp(25px, 3vw, 32px); font-weight: 750; line-height: 1.25; text-wrap: balance; }
+.explorer > p:not(.eyebrow) { max-width: 78ch; margin: 0 0 16px; font-size: 16px; line-height: 1.75; }
+.explorer > p.explorerNote { color: var(--muted); font-size: 14px; }
+.page .explorerLink { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; max-width: 100%; padding: 12px 20px; border: 1px solid var(--accent); border-radius: 3px; background: var(--accent); color: white; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; }
 .readingLayout {
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);
@@ -195,6 +200,7 @@
   .introduction h1 { font-size: 56px; }
   .bookTitle { font-size: 25px; }
   .introText { font-size: 16px; }
+  .explorer { margin-bottom: 32px; padding: 24px 20px; }
   .readingLayout { display: block; }
   .sidebar { display: none; }
   .mobileContents { display: block; padding: 16px 0; border-top: 1px solid var(--line); }

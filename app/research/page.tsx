@@ -174,6 +174,14 @@ export default function ResearchPage() {
           <p><Link className={styles.textLink} href="/research/city-mass-shared-infrastructure">News analysis: what the mass of cities reveals about shared infrastructure</Link></p>
         </header>
 
+        <section id="systems-explorer" className={styles.explorer} aria-labelledby="systems-explorer-title">
+          <p className={styles.eyebrow}>Interactive research · Conceptual scenarios</p>
+          <h2 id="systems-explorer-title">Gardens of Earth systems explorer</h2>
+          <p>Explore canopy plant-water demand and saturated root-cell media mass by varying the assumptions. This book-grounded educational tool shows its assumptions and source references.</p>
+          <p className={styles.explorerNote}>Gross plant-water demand is distinct from actual irrigation needs or available supply. Root-cell results cover media mass only. These conceptual scenarios are not engineering certification.</p>
+          <a className={styles.explorerLink} href="https://gardens-of-earth-systems-explorer.ready-rhino-9443.chatgpt.site">Open the systems explorer</a>
+        </section>
+
         <details className={styles.mobileContents}>
           <summary>Research index</summary>
           <nav aria-label="Research sections"><Contents /></nav>
