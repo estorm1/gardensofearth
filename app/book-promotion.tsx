@@ -17,6 +17,7 @@ export default function BookPromotion({ announcement = false }: { announcement?:
           <p className={styles.subtitle}><Link href="/books">Gardens of Earth: {bookTitle}</Link></p>
           <p>{announcement ? <>Eric Storm’s two-volume exploration of living cities is available as <Link href="/books">AI-narrated audiobooks</Link>. Listen to a short excerpt from Chapter 9: a quiet boat journey, followed by the practical questions behind its water landscape.</> : <>Across two volumes, imagined everyday life meets a detailed exploration of water, infrastructure, mobility, architecture, and civic care. Explore the volumes, hear a short preview, or choose an <Link href="/books">audiobook</Link>.</>}</p>
           <p className={styles.availability}><Link href="/books">Volume I and Volume II full M4B audiobooks are available for ${audiobookOffers[0].priceUsd} USD each.</Link></p>
+          {!announcement ? <p className={styles.availability}><Link href="/books#volume-ii">Volume II is coming to paperback. Explore the new color edition.</Link></p> : null}
           <p className={styles.availability}>{audiobookPlaybackNote}</p>
           <div className={styles.links}>
             <Link href="/books">Explore books and audiobooks</Link>

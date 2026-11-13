@@ -6,11 +6,11 @@ import { bookTitle, chapter9Preview, readingNote, referenceNote } from "../book-
 import { pageMetadata } from "../site-metadata";
 import volumeI from "../../public/images/books/volume-i.webp";
 import volumeII from "../../public/images/books/volume-ii.webp";
-import { audiobookOffers, audiobookPlaybackNote, kindleEditions, printEditions, type AudiobookOffer } from "./catalog";
+import { audiobookOffers, audiobookPlaybackNote, kindleEditions, printEditions, volumeIIPaperback, type AudiobookOffer } from "./catalog";
 import styles from "./books.module.css";
 
 export const metadata = {
-  ...pageMetadata("Books | Gardens of Earth", "Explore Eric Storm’s Gardens of Earth: Volume I paperback and both Kindle editions on Amazon, full M4B audiobooks at $7 USD each, plus the Chapter 9 preview.", "/books"),
+  ...pageMetadata("Books | Gardens of Earth", "Explore Eric Storm’s Gardens of Earth in paperback, Kindle and audio. Volume II’s 334-page color paperback is being published on Amazon; see edition details and updates.", "/books"),
   robots: { index: true, follow: true },
 };
 
@@ -53,6 +53,7 @@ export default function BooksPage() {
           <h1>Gardens of Earth</h1>
           <p className={styles.subtitle}>{bookTitle}</p>
           <p className={styles.lead}>A two-volume exploration of how a city could become a connected life-support system: shaded, water-literate, human-centered, and cared for over time.</p>
+          <p className={styles.releaseNotice}><strong>Volume II is coming to paperback.</strong> A {volumeIIPaperback.pages}-page, full-color edition is being published on Amazon. <a href="#volume-ii">Explore the edition →</a></p>
           <nav className={styles.sectionNav} aria-label="Books sections">
             <a href="#volumes">Explore the volumes</a><a href="#reading">For readers and builders</a><a href="#audio">Listen to a preview</a>
           </nav>
@@ -62,7 +63,7 @@ export default function BooksPage() {
             const offer = audiobookOffers[index];
             const print = printEditions[offer.id];
             return (
-              <article className={styles.volume} key={offer.id} aria-labelledby={`${offer.id}-title`}>
+              <article id={offer.id} className={styles.volume} key={offer.id} aria-labelledby={`${offer.id}-title`}>
                 <Image src={volume.image} alt={`Gardens of Earth, ${volume.name}, by Eric Storm.`}
                   sizes="(max-width: 640px) 180px, (max-width: 1100px) 200px, 180px" placeholder="blur" />
                 <div>
@@ -80,6 +81,14 @@ export default function BooksPage() {
                   </div>
                   <div className={styles.printEdition}>
                     <h3>Paperback</h3>
+                    {offer.id === "volume-ii" ? (
+                      <dl className={styles.editionDetails}>
+                        <div><dt>Edition</dt><dd>{volumeIIPaperback.pages} pages · {volumeIIPaperback.dimensions}</dd></div>
+                        <div><dt>Print</dt><dd>{volumeIIPaperback.production}</dd></div>
+                        <div><dt>U.S. list price</dt><dd>{volumeIIPaperback.usListPrice}</dd></div>
+                        <div><dt>ISBN</dt><dd>{volumeIIPaperback.isbn}</dd></div>
+                      </dl>
+                    ) : null}
                     {print.amazonUrl ? (
                       <>
                         <a className={styles.purchaseButton} href={print.amazonUrl}
@@ -88,7 +97,7 @@ export default function BooksPage() {
                         </a>
                         <p id={`${offer.id}-paperback-availability`} className={styles.offerStatus}>See Amazon for current availability, pricing and delivery.</p>
                       </>
-                    ) : <p className={styles.printStatus}>{print.label}</p>}
+                    ) : <><p className={styles.printStatus}>{print.label}</p><p className={styles.offerStatus}>{volumeIIPaperback.availability}</p></>}
                   </div>
                 </div>
               </article>

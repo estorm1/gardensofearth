@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "../site-header";
 import BookPromotion from "../book-promotion";
+import PaperbackRelease from "../paperback-release";
 import CityResearchNews from "../city-research-news";
 import { pageMetadata } from "../site-metadata";
 import styles from "./news.module.css";
@@ -8,7 +9,7 @@ import styles from "./news.module.css";
 export const metadata = {
   ...pageMetadata(
     "News | Gardens of Earth",
-    "News from Gardens of Earth: audiobook release updates and Gaia Research analysis on cities and shared infrastructure.",
+    "News from Gardens of Earth: Volume II paperback publication, audiobook releases and Gaia Research analysis on cities and shared infrastructure.",
     "/news",
   ),
   robots: { index: true, follow: true },
@@ -25,6 +26,7 @@ export default function NewsPage() {
           <p>Updates from Gardens of Earth.</p>
         </header>
         <section id="news-stories" aria-label="News stories">
+          <PaperbackRelease />
           <BookPromotion announcement />
           <CityResearchNews />
         </section>

@@ -26,8 +26,19 @@ export const kindleEditions: Record<AudiobookOffer["id"], { amazonUrl: string }>
 };
 
 // Volume I paperback verified live on Amazon, 29 October 2026.
-// Volume II remains unpublished; never infer a retail link from a KDP draft.
+// KDP checked 13 November 2026: Volume II is Publishing, not yet Live.
+// No paperback retail URL is available. Never substitute its Kindle ASIN.
 export const printEditions = {
   "volume-i": { amazonUrl: "https://www.amazon.com/dp/B0HPPHPJVC", label: "Available on Amazon" },
-  "volume-ii": { amazonUrl: null, label: "Available soon" },
+  "volume-ii": { amazonUrl: null, label: "Publication underway on Amazon" },
 } as const;
+
+// Approved print package and KDP pricing, verified against the publishing task.
+export const volumeIIPaperback = {
+  pages: 334,
+  dimensions: "8 × 10 inches",
+  production: "Premium color · matte cover",
+  isbn: "9798998414916",
+  usListPrice: "$54.54",
+  availability: "Amazon is preparing the paperback for sale. A purchase link will be added here when the listing is available.",
+};
