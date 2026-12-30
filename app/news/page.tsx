@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "../site-header";
+import BabylonNews from "../babylon-news";
 import BookPromotion from "../book-promotion";
 import PaperbackRelease from "../paperback-release";
 import CityResearchNews from "../city-research-news";
@@ -9,7 +10,7 @@ import styles from "./news.module.css";
 export const metadata = {
   ...pageMetadata(
     "News | Gardens of Earth",
-    "News from Gardens of Earth: Volume II paperback publication, audiobook releases and Gaia Research analysis on cities and shared infrastructure.",
+    "Watch our Hanging Gardens of Babylon film, explore new Gardens of Earth design studies and read updates on the books, audiobooks and Gaia Research.",
     "/news",
   ),
   robots: { index: true, follow: true },
@@ -26,6 +27,7 @@ export default function NewsPage() {
           <p>Updates from Gardens of Earth.</p>
         </header>
         <section id="news-stories" aria-label="News stories">
+          <BabylonNews />
           <PaperbackRelease />
           <BookPromotion announcement />
           <CityResearchNews />

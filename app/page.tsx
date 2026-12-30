@@ -1,5 +1,6 @@
 "use client";
 
+import BabylonNews from "./babylon-news";
 import BookPromotion from "./book-promotion";
 
 import Image from "next/image";
@@ -609,6 +610,7 @@ export default function Home() {
         <FilmSection />
         <MapStory />
         <ClosingSection />
+        <BabylonNews />
         <BookPromotion />
       </main>
       <BottomNavigation />
